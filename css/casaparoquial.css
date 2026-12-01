@@ -1,0 +1,751 @@
+/* ==========================================================================
+   CASA PAROQUIAL DE CONCEIÇÃO DO ARAGUAIA — ESTILO EDITORIAL MEMORIAL
+   Arquivo exclusivo das páginas casaparoquial.html e casaparoquial_en.html.
+   Paleta definida para esta revisão:
+   Azul profundo #1B3B6F | Pergaminho #F4EFEA | Ouro #C59B27
+   Branco quente #FAF8F4 | Texto #2D2C2A
+   ========================================================================== */
+
+:root {
+    --cp-blue:  #1B3B6F;
+    --cp-paper: #F4EFEA;
+    --cp-gold:  #C59B27;
+    --cp-warm:  #FAF8F4;
+    --cp-ink:   #2D2C2A;
+    --cp-shadow: 0 20px 55px rgba(27, 59, 111, .10);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+[hidden] { display: none !important; }
+
+body.cp-page {
+    margin: 0;
+    background: var(--cp-warm);
+    color: var(--cp-ink);
+    font-family: 'Merriweather', Georgia, serif;
+    font-size: 16px;
+    line-height: 1.9;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+body.cp-page.cp-lb-open { overflow: hidden; }
+.cp-page :focus-visible { outline: 2px solid var(--cp-gold); outline-offset: 3px; }
+
+.cp-wrap { width: min(1140px, 92%); margin-inline: auto; }
+.cp-section { padding: clamp(70px, 8vw, 110px) 0; position: relative; }
+.cp-section--white { background: #fff; }
+.cp-section--paper {
+    background-color: var(--cp-paper);
+    background-image: radial-gradient(rgba(197, 155, 39, .07) 1px, transparent 1px);
+    background-size: 22px 22px;
+}
+/* Efeito 6 — separadores discretos entre seções */
+.cp-section--white::before,
+.cp-section--paper::before {
+    content: '';
+    position: absolute; left: 50%; top: 0;
+    width: 8px; height: 8px;
+    background: var(--cp-gold);
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+.cp-section + .cp-section { border-top: 1px solid rgba(197, 155, 39, .14); }
+
+/* ---------- Tipografia editorial ---------- */
+
+.cp-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0 0 20px;
+    color: var(--cp-gold);
+    font: 600 13px/1.2 'Roboto', Arial, sans-serif;
+    letter-spacing: .24em;
+    text-transform: uppercase;
+}
+.cp-eyebrow::before { content: ''; width: 36px; height: 1px; background: var(--cp-gold); }
+
+.cp-title {
+    position: relative;
+    margin: 0 0 30px;
+    padding-bottom: 22px;
+    color: var(--cp-blue);
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: clamp(2rem, 3.6vw, 3.1rem);
+    font-weight: 600;
+    line-height: 1.25;
+}
+/* Efeito 3 — reflexo dourado ocasional nos filetes */
+@keyframes cpGleam {
+    0%, 72%, 100% { background-position: 0% 50%; }
+    36% { background-position: 100% 50%; }
+}
+.cp-title::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 74px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--cp-gold) 0%, rgba(250, 248, 244, .85) 50%, var(--cp-gold) 100%);
+    background-size: 220% 100%;
+    animation: cpGleam 9s ease-in-out 2s infinite;
+}
+.cp-subtitle {
+    margin: 0 0 28px;
+    color: var(--cp-blue);
+    font-family: 'Lora', Georgia, serif;
+    font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+    font-weight: 500;
+    line-height: 1.7;
+}
+.cp-text { margin: 0 0 20px; }
+.cp-text:last-child { margin-bottom: 0; }
+.cp-rule { width: 72px; height: 2px; background: var(--cp-gold); margin: 28px 0; }
+.cp-rule--center { margin-inline: auto; }
+
+/* ---------- Barra de progresso ---------- */
+
+.cp-progress {
+    position: fixed; top: 0; left: 0; z-index: 90; height: 2px;
+    width: var(--cp-progress, 0%); background: var(--cp-gold); pointer-events: none;
+}
+
+/* ---------- Navegação (padrão do site) ---------- */
+
+.cp-nav.navbar {
+    position: relative; min-height: 72px;
+    background-color: var(--cp-blue) !important;
+    border-bottom: 1px solid rgba(250, 248, 244, .18);
+}
+.cp-nav.navbar::after { content: ''; position: absolute; bottom: 0; left: 0; width: 18%; height: 2px; background: var(--cp-gold); }
+.cp-nav .navbar-brand {
+    display: inline-flex; align-items: center; gap: 11px;
+    font-family: 'Cinzel', Georgia, serif; font-size: 1rem; font-weight: 600;
+    letter-spacing: .04em; color: #fff !important;
+}
+.cp-nav .navbar-brand__mark {
+    display: grid; place-items: center; width: 30px; height: 30px;
+    border: 1px solid var(--cp-gold); border-radius: 50%; color: var(--cp-gold);
+    font-family: 'Roboto', Arial, sans-serif; font-size: 1.05rem; line-height: 1;
+}
+.cp-nav .nav-link {
+    font-family: 'Roboto', Arial, sans-serif; font-size: 13px; font-weight: 500;
+    letter-spacing: .08em; text-transform: uppercase;
+    color: rgba(250, 248, 244, .82) !important; padding: .5rem .18rem;
+    transition: color .25s ease;
+}
+.cp-nav .nav-link:hover,
+.cp-nav .nav-link.active { color: var(--cp-gold) !important; }
+.cp-nav .navbar-toggler { border-color: rgba(250, 248, 244, .35); }
+.cp-nav .navbar-toggler-icon { filter: brightness(0) invert(1); opacity: .85; }
+.cp-nav .btn-outline-light { font-family: 'Roboto', Arial, sans-serif; font-size: .72rem; letter-spacing: .1em; }
+.cp-nav .btn-outline-light.active { background-color: var(--cp-gold); border-color: var(--cp-gold); color: #fff; }
+
+/* ---------- Hero cinematográfico ---------- */
+
+.cp-hero {
+    position: relative; display: grid; align-items: center;
+    min-height: min(88vh, 810px); padding: 112px 0 96px;
+    color: var(--cp-warm); overflow: hidden;
+    background: var(--cp-blue);
+}
+/* Efeito 1 — zoom cinematográfico da capa */
+.cp-hero__zoom {
+    position: absolute; inset: -8% 0;
+    animation: cpCinematicZoom 3.2s cubic-bezier(.2, .7, .2, 1) both;
+    will-change: transform;
+}
+.cp-hero__bg {
+    position: absolute; inset: 0;
+    background: url('../img/foto1.jpg') center 54% / cover no-repeat;
+    transform: translate3d(0, var(--cp-hero-y, 0px), 0);
+    will-change: transform;
+}
+@keyframes cpCinematicZoom {
+    from { transform: scale(1.08); }
+    to { transform: scale(1); }
+}
+.cp-hero__veil {
+    position: absolute; inset: 0;
+    background:
+        linear-gradient(90deg, rgba(27, 59, 111, .86) 0%, rgba(27, 59, 111, .58) 52%, rgba(27, 59, 111, .22) 100%),
+        linear-gradient(180deg, rgba(27, 59, 111, .42) 0%, rgba(27, 59, 111, .08) 45%, rgba(27, 59, 111, .55) 100%);
+}
+.cp-hero__inner { position: relative; z-index: 2; max-width: 840px; }
+.cp-hero .cp-eyebrow { color: var(--cp-gold); }
+.cp-hero .cp-eyebrow::before { background: var(--cp-gold); }
+.cp-hero h1 {
+    margin: 0 0 24px;
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: clamp(2.25rem, 5.2vw, 4.25rem);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: .01em;
+    text-shadow: 0 3px 18px rgba(27, 59, 111, .35);
+}
+/* Efeito 2 — revelação das palavras do título */
+.js .cp-hero__title .cp-word {
+    display: inline-block; opacity: 0; transform: translateY(16px);
+    transition: opacity .85s ease, transform .85s cubic-bezier(.2, .7, .2, 1);
+    transition-delay: var(--cp-word-delay, 0ms);
+}
+.js .cp-hero__title.is-revealed .cp-word { opacity: 1; transform: none; }
+.cp-hero__sub {
+    max-width: 620px; margin: 0 0 36px;
+    font-family: 'Lora', Georgia, serif;
+    font-size: clamp(1.1rem, 2vw, 1.35rem); line-height: 1.75;
+    color: rgba(250, 248, 244, .95);
+}
+.cp-hero__actions { display: flex; flex-wrap: wrap; gap: 14px; }
+.cp-hero__note {
+    position: absolute; left: 4%; bottom: 26px; z-index: 2;
+    max-width: 360px; padding: 8px 14px;
+    border-left: 2px solid var(--cp-gold);
+    background: rgba(27, 59, 111, .42);
+    font-family: 'Lora', Georgia, serif; font-size: 14px;
+    color: rgba(250, 248, 244, .92);
+}
+
+/* Botões */
+.cp-btn.btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+    min-height: 50px; padding: .72rem 1.7rem; border-radius: 2px;
+    font-family: 'Roboto', Arial, sans-serif; font-size: .8rem; font-weight: 500;
+    letter-spacing: .11em; text-transform: uppercase;
+    transition: transform .25s ease, background-color .25s ease, box-shadow .25s ease;
+}
+.cp-btn.btn:hover { transform: translateY(-2px); }
+.cp-btn--gold.btn { background-color: var(--cp-gold); border-color: var(--cp-gold); color: #fff; }
+.cp-btn--gold.btn:hover { background-color: var(--cp-blue); border-color: var(--cp-blue); color: #fff; }
+.cp-btn--outline.btn { border-color: rgba(250, 248, 244, .72); color: var(--cp-warm); }
+.cp-btn--outline.btn:hover { background-color: rgba(250, 248, 244, .14); color: var(--cp-warm); }
+.cp-btn--blue.btn { background-color: var(--cp-blue); border-color: var(--cp-blue); color: #fff; }
+.cp-btn--blue.btn:hover { background-color: var(--cp-gold); border-color: var(--cp-gold); color: #fff; }
+.cp-btn--light.btn { background-color: var(--cp-warm); border-color: var(--cp-warm); color: var(--cp-blue); }
+.cp-btn--light.btn:hover { background-color: var(--cp-gold); border-color: var(--cp-gold); color: #fff; }
+
+/* ---------- Composição editorial ---------- */
+
+.cp-split { display: grid; grid-template-columns: 1.08fr .92fr; gap: clamp(38px, 6vw, 82px); align-items: center; }
+.cp-split--reverse .cp-figure { order: 2; }
+
+.cp-figure { position: relative; margin: 0; }
+.cp-figure::before {
+    content: ''; position: absolute; inset: -14px 14px 14px -14px;
+    border: 1px solid var(--cp-gold); opacity: .5; pointer-events: none;
+}
+.cp-figure img {
+    display: block; width: 100%; height: auto; aspect-ratio: 4 / 3;
+    object-fit: cover; border-radius: 1px; box-shadow: var(--cp-shadow);
+}
+.cp-figure--tall img { aspect-ratio: 3 / 4; }
+.cp-figure figcaption {
+    margin-top: 16px; font-family: 'Lora', Georgia, serif;
+    font-size: 14.5px; font-style: italic; color: rgba(45, 44, 42, .72);
+}
+.cp-parallax { overflow: hidden; }
+.cp-parallax::before { inset: 0; }
+.cp-parallax img { transform: translate3d(0, var(--cp-par-y, 0px), 0) scale(1.09); will-change: transform; }
+
+/* Abertura de seção com letra capitular */
+.cp-lede { font-size: 1.05rem; line-height: 1.95; }
+.cp-lede::first-letter {
+    float: left; margin: 8px 12px 0 0;
+    color: var(--cp-gold); font-family: 'Cinzel', Georgia, serif;
+    font-size: 3.6rem; line-height: .8;
+}
+
+/* Destaque do registro histórico — palavras do texto aprovado */
+.cp-key {
+    display: inline;
+    color: var(--cp-blue);
+    font-weight: 700;
+    background: linear-gradient(transparent 62%, rgba(197, 155, 39, .30) 62%);
+}
+
+/* ---------- Memória / bloco de fonte ---------- */
+
+.cp-history { display: grid; grid-template-columns: 1.12fr .88fr; gap: clamp(38px, 6vw, 78px); align-items: start; }
+/* Efeito 4 — ficha documental com entrada animada */
+.cp-source {
+    position: relative;
+    padding: 30px 30px 26px;
+    background: var(--cp-warm);
+    border: 1px solid rgba(197, 155, 39, .45);
+    border-top: 3px solid transparent;
+    box-shadow: var(--cp-shadow);
+}
+.cp-source::before {
+    content: '';
+    position: absolute; left: 0; top: 0; width: 100%; height: 3px;
+    background: var(--cp-gold);
+    transform: scaleX(0); transform-origin: left center;
+    transition: transform .9s cubic-bezier(.2, .7, .2, 1) .2s;
+}
+.cp-source.is-visible::before { transform: scaleX(1); }
+.cp-source__head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+.cp-source__head strong { color: var(--cp-blue); font-family: 'Cinzel', Georgia, serif; font-size: 1rem; }
+.cp-badge {
+    display: inline-block; padding: 3px 10px; border: 1px solid rgba(197, 155, 39, .5);
+    border-radius: 999px; color: var(--cp-gold);
+    font-family: 'Roboto', Arial, sans-serif; font-size: .64rem;
+    letter-spacing: .13em; text-transform: uppercase;
+}
+.cp-source p { margin: 0 0 18px; font-size: .95rem; color: rgba(45, 44, 42, .78); }
+.cp-source__fields { display: grid; gap: 10px; }
+.cp-source__field {
+    display: flex; justify-content: space-between; gap: 14px;
+    padding-bottom: 9px; border-bottom: 1px solid rgba(27, 59, 111, .14);
+    font-size: .9rem;
+}
+.cp-source__field span:first-child { color: var(--cp-blue); font-weight: 700; }
+.cp-source__field span:last-child { font-family: 'Lora', Georgia, serif; color: rgba(45, 44, 42, .82); }
+.cp-source__title {
+    margin: 20px 0 0; padding-top: 18px; border-top: 1px solid rgba(197, 155, 39, .35);
+    font-family: 'Lora', Georgia, serif; font-size: .9rem; font-style: italic;
+    color: rgba(45, 44, 42, .78); line-height: 1.7;
+}
+
+/* ---------- Cards ---------- */
+
+.cp-card {
+    padding: 30px;
+    background: #fff;
+    border: 1px solid rgba(27, 59, 111, .12);
+    border-radius: 2px;
+    box-shadow: 0 10px 30px rgba(27, 59, 111, .05);
+    transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+.cp-card:hover { border-color: rgba(197, 155, 39, .5); box-shadow: var(--cp-shadow); }
+.js .cp-card:hover { transform: none; }
+.cp-card__icon {
+    display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 20px;
+    border-radius: 50%; background: rgba(27, 59, 111, .07); color: var(--cp-blue);
+    transition: color .3s ease;
+}
+.cp-card:hover .cp-card__icon { color: var(--cp-gold); }
+.cp-card__icon svg {
+    width: 23px; height: 23px; stroke: currentColor; fill: none;
+    stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
+}
+.cp-card h3 { margin: 0 0 10px; color: var(--cp-blue); font-family: 'Cinzel', Georgia, serif; font-size: 1.1rem; font-weight: 600; }
+.cp-card p { margin: 0; font-size: 16px; line-height: 1.8; color: rgba(45, 44, 42, .85); }
+
+/* ---------- Galeria assimétrica ---------- */
+
+.cp-gallery {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-auto-rows: 118px;
+    gap: 16px;
+    margin-top: 44px;
+}
+.cp-gallery-item {
+    position: relative; display: block; padding: 0; border: 0; border-radius: 2px;
+    overflow: hidden; cursor: zoom-in;
+    background: rgba(27, 59, 111, .08);
+    box-shadow: 0 12px 30px rgba(27, 59, 111, .10);
+}
+.cp-gallery-item--lead { grid-column: span 7; grid-row: span 4; }
+.cp-gallery-item--second { grid-column: span 5; grid-row: span 4; }
+.cp-gallery-item--third { grid-column: span 12; grid-row: span 3; }
+.cp-gallery-item--fourth { grid-column: span 5; grid-row: span 3; }
+.cp-gallery-item img {
+    display: block; width: 100%; height: 100%;
+    object-fit: cover; object-position: center center;
+    transition: transform .8s cubic-bezier(.2, .7, .2, 1);
+}
+.cp-gallery-item--portrait img { object-position: center 38%; }
+.cp-gallery-item:hover img { transform: scale(1.06); }
+.cp-gallery-item::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, transparent 45%, rgba(27, 59, 111, .86) 100%);
+}
+.cp-gallery-item__cap {
+    position: absolute; left: 18px; right: 18px; bottom: 16px; z-index: 1;
+    text-align: left; color: var(--cp-warm);
+    font-family: 'Lora', Georgia, serif; font-size: 14.5px; line-height: 1.5;
+}
+.cp-gallery-item__zoom {
+    position: absolute; top: 14px; right: 14px; z-index: 1;
+    display: grid; place-items: center; width: 32px; height: 32px;
+    border-radius: 50%; background: rgba(250, 248, 244, .92); color: var(--cp-blue);
+    font-family: 'Roboto', Arial, sans-serif; font-size: 1rem;
+    opacity: 0; transition: opacity .3s ease;
+}
+.cp-gallery-item:hover .cp-gallery-item__zoom,
+.cp-gallery-item:focus-visible .cp-gallery-item__zoom { opacity: 1; }
+
+/* Efeito 5 — máscara de revelação das fotografias */
+.js .cp-gallery-item::before {
+    content: '';
+    position: absolute; inset: 0; z-index: 2;
+    background: var(--cp-blue);
+    transform: translateY(0);
+    transition: transform .95s cubic-bezier(.2, .7, .2, 1) var(--cp-delay, 0ms);
+}
+.js .cp-gallery-item.is-visible::before { transform: translateY(-101%); }
+.js .cp-gallery-item__cap {
+    opacity: 0; transform: translateY(8px);
+    transition: opacity .7s ease .35s, transform .7s ease .35s;
+}
+.js .cp-gallery-item.is-visible .cp-gallery-item__cap { opacity: 1; transform: none; }
+.cp-gallery-item:nth-child(2) { --cp-delay: 110ms; }
+.cp-gallery-item:nth-child(3) { --cp-delay: 220ms; }
+
+/* ---------- Lightbox ---------- */
+
+.cp-lightbox {
+    position: fixed; inset: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: center;
+    padding: 5vh 5vw; background: rgba(27, 59, 111, .96);
+    opacity: 0; visibility: hidden;
+    transition: opacity .3s ease, visibility .3s ease;
+}
+.cp-lightbox.is-open { opacity: 1; visibility: visible; }
+.cp-lightbox__inner { position: relative; width: min(1000px, 100%); text-align: center; }
+.cp-lightbox img {
+    display: block; max-width: 100%; max-height: 72vh; margin: 0 auto;
+    border: 1px solid var(--cp-gold);
+    box-shadow: 0 24px 70px rgba(27, 59, 111, .45);
+}
+.cp-lightbox figcaption {
+    margin-top: 14px; color: var(--cp-warm);
+    font-family: 'Lora', Georgia, serif; font-size: 14.5px; font-style: italic;
+}
+.cp-lightbox__count {
+    margin-top: 6px; color: var(--cp-gold);
+    font-family: 'Roboto', Arial, sans-serif; font-size: .72rem; letter-spacing: .18em;
+}
+.cp-lightbox button {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    width: 46px; height: 46px; border-radius: 50%;
+    border: 1px solid rgba(250, 248, 244, .5);
+    background: rgba(250, 248, 244, .08); color: var(--cp-warm);
+    font-family: 'Roboto', Arial, sans-serif; font-size: 1.4rem; line-height: 1;
+    cursor: pointer; transition: background .25s ease;
+}
+.cp-lightbox button:hover { background: rgba(250, 248, 244, .2); }
+.cp-lightbox__close { top: -18px; right: 0; transform: none; }
+.cp-lightbox__prev { left: -62px; }
+.cp-lightbox__next { right: -62px; }
+
+/* ---------- Citação / preservação ---------- */
+
+.cp-quote {
+    margin-top: 10px; padding: 52px 30px; text-align: center;
+    background: var(--cp-warm);
+    border-top: 1px solid rgba(197, 155, 39, .4);
+    border-bottom: 1px solid rgba(197, 155, 39, .4);
+}
+.cp-quote__mark {
+    display: block; margin-bottom: 22px; color: var(--cp-gold);
+    font-family: 'Cinzel', Georgia, serif; font-size: 3.2rem; line-height: .5;
+}
+.cp-quote p {
+    max-width: 820px; margin: 0 auto; color: var(--cp-blue);
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: clamp(1.18rem, 2.3vw, 1.72rem); line-height: 1.6;
+}
+
+/* ---------- Encerramento ---------- */
+
+.cp-closing {
+    position: relative; color: var(--cp-warm); text-align: center;
+    overflow: hidden; background: var(--cp-blue);
+    padding: clamp(76px, 8vw, 112px) 0;
+}
+.cp-closing__bg {
+    position: absolute; inset: 0;
+    background: url('../img/foto3.jpg') center / cover no-repeat;
+    opacity: .16; transform: translate3d(0, var(--cp-close-y, 0px), 0) scale(1.06);
+}
+.cp-closing__veil {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(27, 59, 111, .97), rgba(27, 59, 111, .80));
+}
+.cp-closing::before, .cp-closing::after {
+    content: ''; position: absolute; pointer-events: none;
+    border: 1px solid rgba(197, 155, 39, .25); border-radius: 50%;
+}
+.cp-closing::before { width: 460px; height: 460px; right: -180px; top: -230px; }
+.cp-closing::after { width: 320px; height: 320px; left: -160px; bottom: -200px; }
+.cp-closing .cp-wrap { position: relative; z-index: 1; }
+.cp-closing .cp-eyebrow { color: var(--cp-gold); }
+.cp-closing .cp-eyebrow::before { background: var(--cp-gold); }
+.cp-closing h2 { color: var(--cp-warm); margin-bottom: 24px; }
+.cp-closing p { max-width: 750px; margin: 0 auto 16px; color: rgba(250, 248, 244, .9); }
+.cp-closing .cp-rule { background: var(--cp-gold); }
+.cp-closing__actions { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 30px; }
+
+/* ---------- Referências ---------- */
+
+.cp-refs { padding: 38px 0 44px; background: var(--cp-paper); border-top: 1px solid rgba(197, 155, 39, .45); }
+.cp-refs h2 {
+    margin: 0 0 14px; color: var(--cp-blue);
+    font-family: 'Cinzel', Georgia, serif; font-size: 1.1rem; font-weight: 600;
+    letter-spacing: .05em;
+}
+.cp-refs p {
+    max-width: 900px; margin: 0;
+    font-family: 'Lora', Georgia, serif; font-size: 14.5px;
+    line-height: 1.75; color: rgba(45, 44, 42, .82);
+}
+
+/* ---------- Rodapé institucional ---------- */
+
+.cp-footer { padding: 50px 0 30px; background: var(--cp-blue); color: rgba(250, 248, 244, .78); border-top: 2px solid var(--cp-gold); }
+.cp-footer__grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 32px; align-items: start; }
+.cp-footer__brand {
+    display: block; margin-bottom: 10px; color: var(--cp-warm);
+    font-family: 'Cinzel', Georgia, serif; font-size: 1.02rem; font-weight: 600;
+}
+.cp-footer p { margin: 0; font-size: .9rem; }
+.cp-footer__col h4 {
+    margin: 0 0 12px; color: var(--cp-gold);
+    font-family: 'Roboto', Arial, sans-serif; font-size: .72rem;
+    font-weight: 500; letter-spacing: .18em; text-transform: uppercase;
+}
+.cp-footer__col ul { list-style: none; margin: 0; padding: 0; }
+.cp-footer__col li { margin-bottom: 6px; }
+.cp-footer__col a { text-decoration: none; font-size: .9rem; color: rgba(250, 248, 244, .78); }
+.cp-footer__col a:hover { color: var(--cp-gold); }
+.cp-footer__bottom {
+    margin-top: 34px; padding-top: 20px; border-top: 1px solid rgba(250, 248, 244, .16);
+    display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font-family: 'Roboto', Arial, sans-serif; font-size: .78rem;
+    color: rgba(250, 248, 244, .62);
+}
+
+/* ---------- Voltar ao topo ---------- */
+
+.cp-to-top {
+    position: fixed; right: 24px; bottom: 24px; z-index: 80;
+    display: grid; place-items: center; width: 46px; height: 46px;
+    border-radius: 50%; border: 1px solid var(--cp-gold);
+    background: var(--cp-blue); color: var(--cp-warm);
+    font-family: 'Roboto', Arial, sans-serif; font-size: 1.2rem;
+    cursor: pointer; opacity: 0; visibility: hidden; transform: translateY(14px);
+    transition: opacity .3s ease, transform .3s ease, visibility .3s ease, background-color .3s ease;
+}
+.cp-to-top.is-visible { opacity: 1; visibility: visible; transform: none; }
+.cp-to-top:hover { background: var(--cp-gold); color: #fff; }
+
+/* ---------- Animações ---------- */
+
+.js .cp-reveal {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity .75s cubic-bezier(.2, .7, .2, 1), transform .75s cubic-bezier(.2, .7, .2, 1);
+    transition-delay: var(--cp-delay, 0ms);
+}
+.js .cp-reveal.is-visible { opacity: 1; transform: none; }
+.js .cp-title .cp-word {
+    display: inline-block; opacity: 0; transform: translateY(14px);
+    transition: opacity .6s ease, transform .6s ease;
+    transition-delay: var(--cp-word-delay, 0ms);
+}
+.js .cp-title.is-revealed .cp-word { opacity: 1; transform: none; }
+
+/* ==========================================================================
+   MEMÓRIA VIVA — EFEITOS ADICIONAIS (12)
+   Blocos curtos e comentados; nada aqui depende de bibliotecas externas.
+   ========================================================================== */
+
+/* Efeito 1 — luz arquitetônica sobre a capa */
+.cp-hero__light {
+    position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: radial-gradient(circle at 68% 38%, rgba(250, 248, 244, .20), transparent 46%);
+    mix-blend-mode: screen;
+    animation: cpArchLight 14s ease-in-out infinite alternate;
+}
+.cp-hero__veil { z-index: 1; }
+@keyframes cpArchLight {
+    from { opacity: .35; transform: translateX(-2%); }
+    to { opacity: .70; transform: translateX(2%); }
+}
+
+/* Efeito 2 — números gigantes decorativos de fundo */
+.cp-section[data-chapter]::after {
+    content: attr(data-chapter);
+    position: absolute; right: 3%; top: 28px; z-index: 0;
+    font-family: 'Cinzel', Georgia, serif; font-weight: 600;
+    font-size: clamp(5rem, 12vw, 10rem); line-height: 1;
+    color: rgba(197, 155, 39, .07);
+    pointer-events: none;
+}
+.cp-section[data-chapter] > .container,
+.cp-section[data-chapter] > .cp-wrap { position: relative; z-index: 1; }
+
+/* Efeito 3 — segunda camada da máscara (a primeira já existe em ::before) */
+.js .cp-gallery-item__mask2 {
+    position: absolute; inset: 0; z-index: 2;
+    background: var(--cp-paper);
+    transform: translateY(0);
+    transition: transform .95s cubic-bezier(.2, .7, .2, 1) var(--cp-delay, 0ms);
+}
+.js .cp-gallery-item.is-visible .cp-gallery-item__mask2 { transform: translateY(101%); }
+
+/* Ajuste da estrutura interna da galeria (wrapper + gatilho) */
+.cp-gallery-trigger {
+    position: absolute; inset: 0; display: block;
+    width: 100%; height: 100%; padding: 0;
+    border: 0; background: none; cursor: zoom-in;
+}
+.cp-gallery-item:focus-within::after { opacity: 1; }
+.cp-gallery-item:focus-within .cp-gallery-item__zoom,
+.cp-gallery-item:focus-within .cp-gallery-item__cap { opacity: 1; transform: none; }
+
+/* Efeito 4 — faixa editorial em movimento (frase já aprovada) */
+.cp-marquee {
+    overflow: hidden; padding: 14px 0;
+    background: var(--cp-paper);
+    border-top: 1px solid rgba(197, 155, 39, .3);
+    border-bottom: 1px solid rgba(197, 155, 39, .3);
+}
+.cp-marquee__track { display: flex; width: max-content; animation: cpMarquee 34s linear infinite; }
+.cp-marquee span {
+    padding-right: 80px; white-space: nowrap;
+    font-family: 'Lora', Georgia, serif; font-size: 1rem;
+    letter-spacing: .08em; color: var(--cp-blue);
+}
+.cp-marquee:hover .cp-marquee__track { animation-play-state: paused; }
+@keyframes cpMarquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+/* Efeito 5 — pontos informativos sobre detalhes visíveis */
+.cp-pin {
+    position: absolute; z-index: 4;
+    display: none; place-items: center;
+    width: 24px; height: 24px; padding: 0;
+    border: 1px solid var(--cp-gold); border-radius: 50%;
+    background: rgba(250, 248, 244, .92); color: var(--cp-blue);
+    font-family: 'Roboto', Arial, sans-serif; font-size: 13px; line-height: 1;
+    cursor: pointer;
+}
+.js .cp-pin { display: grid; }
+.cp-pin--a { left: 62%; top: 46%; }
+.cp-pin--b { left: 28%; top: 58%; }
+.cp-pin__info {
+    position: absolute; left: 50%; bottom: calc(100% + 8px);
+    transform: translate(-50%, 6px);
+    padding: 6px 10px; white-space: nowrap;
+    background: var(--cp-blue); color: var(--cp-warm);
+    font-family: 'Roboto', Arial, sans-serif; font-size: 11px;
+    letter-spacing: .04em;
+    opacity: 0; visibility: hidden;
+    transition: opacity .25s ease, transform .25s ease, visibility .25s;
+}
+.cp-pin[aria-expanded="true"] .cp-pin__info {
+    opacity: 1; visibility: visible; transform: translate(-50%, 0);
+}
+
+/* Efeito 7 — navegação lateral de capítulos (desktop amplo) */
+.cp-chapters { display: none; }
+@media (min-width: 1200px) {
+    .cp-chapters {
+        display: flex; flex-direction: column; gap: 10px;
+        position: fixed; right: 16px; top: 50%; transform: translateY(-50%); z-index: 70;
+    }
+    .cp-chapters a { display: flex; align-items: center; gap: 8px; text-decoration: none; }
+    .cp-chapters__dot {
+        display: block; width: 9px; height: 9px; border-radius: 50%;
+        border: 1px solid var(--cp-gold); transition: background .3s ease, transform .3s ease;
+    }
+    .cp-chapters a.is-active .cp-chapters__dot { background: var(--cp-gold); transform: scale(1.25); }
+    .cp-chapters__label {
+        padding: 4px 8px; background: rgba(250, 248, 244, .92);
+        font: 500 10px/1.2 'Roboto', Arial, sans-serif;
+        letter-spacing: .1em; text-transform: uppercase; color: var(--cp-blue);
+        white-space: nowrap; opacity: 0; transform: translateX(6px);
+        transition: opacity .25s ease, transform .25s ease;
+    }
+    .cp-chapters a:hover .cp-chapters__label,
+    .cp-chapters a:focus-visible .cp-chapters__label { opacity: 1; transform: none; }
+}
+
+/* Efeito 8 — transição suave entre fotografias do lightbox */
+.cp-lightbox img { transition: opacity .35s ease, transform .35s ease; }
+.cp-lightbox img.is-changing { opacity: 0; transform: translateY(10px); }
+
+/* Efeito 9 — citação documental em destaque (usa texto já aprovado) */
+.cp-pullquote {
+    padding-left: 20px;
+    border-left: 2px solid var(--cp-gold);
+    font-family: 'Lora', Georgia, serif;
+    font-size: 1.08rem; color: var(--cp-blue);
+}
+
+/* Efeito 10 — molduras ornamentais progressivas */
+.cp-frame { position: relative; }
+.cp-frame::after {
+    content: '';
+    position: absolute; right: 8px; bottom: 8px;
+    width: 34px; height: 34px;
+    border-right: 1px solid rgba(197, 155, 39, .45);
+    border-bottom: 1px solid rgba(197, 155, 39, .45);
+    opacity: 0; transform: scale(.8);
+    transition: opacity .6s ease .35s, transform .6s ease .35s;
+    pointer-events: none;
+}
+.cp-frame.is-visible::after { opacity: 1; transform: none; }
+
+/* Efeito 11 — entrada em cascata dos campos da ficha */
+.js .cp-source__field {
+    opacity: 0; transform: translateY(8px);
+    transition: opacity .5s ease, transform .5s ease;
+}
+.js .cp-source.is-visible .cp-source__field { opacity: 1; transform: none; }
+.js .cp-source__field:nth-child(1) { transition-delay: 200ms; }
+.js .cp-source__field:nth-child(2) { transition-delay: 290ms; }
+.js .cp-source__field:nth-child(3) { transition-delay: 380ms; }
+.js .cp-source__field:nth-child(4) { transition-delay: 470ms; }
+
+/* Efeito 12 — encerramento cinematográfico */
+.cp-closing { border-top: 1px solid rgba(197, 155, 39, .35); box-shadow: inset 0 1px 0 rgba(197, 155, 39, .12); }
+
+/* ---------- Responsividade ---------- */
+
+@media (max-width: 991px) {
+    .cp-hero__note { display: none; }
+    .cp-split, .cp-history { grid-template-columns: 1fr; }
+    .cp-split--reverse .cp-figure { order: 0; }
+    .cp-lightbox__prev { left: 8px; }
+    .cp-lightbox__next { right: 8px; }
+}
+
+@media (max-width: 767px) {
+    .cp-hero { min-height: 76vh; padding: 88px 0 72px; }
+    .cp-gallery { grid-auto-rows: 100px; gap: 12px; }
+    .cp-gallery-item, .cp-gallery-item--lead, .cp-gallery-item--second,
+    .cp-gallery-item--third, .cp-gallery-item--fourth { grid-column: span 6; grid-row: span 3; }
+    .cp-footer__grid { grid-template-columns: 1fr; gap: 24px; }
+    .cp-to-top { right: 16px; bottom: 16px; }
+}
+
+@media (max-width: 575px) {
+    .cp-gallery-item, .cp-gallery-item--lead, .cp-gallery-item--second,
+    .cp-gallery-item--third, .cp-gallery-item--fourth { grid-column: span 12; }
+    .cp-hero__actions { flex-direction: column; align-items: stretch; }
+    .cp-btn.btn { width: 100%; }
+    .cp-figure::before { inset: -8px 8px 8px -8px; }
+    .cp-card { padding: 24px 22px; }
+    .cp-quote { padding: 40px 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js .cp-reveal, .js .cp-title .cp-word, .js .cp-hero__title .cp-word { opacity: 1; transform: none; transition: none; }
+    .js .cp-gallery-item::before { display: none; }
+    .js .cp-gallery-item__mask2 { display: none; }
+    .js .cp-gallery-item__cap { opacity: 1; transform: none; }
+    .cp-hero__light, .cp-marquee__track { animation: none !important; transform: none; }
+    .cp-marquee { overflow: hidden; }
+    .js .cp-source__field { opacity: 1; transform: none; transition: none; }
+    .cp-source::before { transform: scaleX(1) !important; }
+    .cp-hero__zoom, .cp-title::after, .cp-source::before { animation: none !important; }
+    .cp-hero__bg, .cp-parallax img, .cp-closing__bg { transform: none !important; }
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

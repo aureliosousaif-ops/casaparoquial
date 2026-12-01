@@ -3,102 +3,284 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Um Patrimônio de Fé</title>
+    <title>Casa Paroquial de Conceição do Araguaia | Memória e História</title>
+    <meta name="description" content="Apresentação institucional da Casa Paroquial de Conceição do Araguaia, com base em registros documentados sobre sua história e sua relação com a comunidade.">
+    <link rel="icon" href="data:,">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Merriweather:wght@400;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/casaparoquial.css">
+    <script>document.documentElement.classList.add('js');</script>
 </head>
 
-<body>
+<body class="cp-page" id="topo">
+    <div class="cp-progress" aria-hidden="true"></div>
 
-    <header class="container-fluid bg-dark text-white text-center p-5">
-        <h1>Um Patrimônio de Fé</h1>
-        <h3>A História da Casa Paroquial</h3>
-        <p>Conceição do Araguaia - Pará</p>
+    <!-- NAVEGAÇÃO — mesmo padrão do menu existente (Bootstrap navbar + PT | EN) -->
+    <nav class="navbar navbar-expand-lg navbar-dark cp-nav" style="background-color: var(--cor-primaria);" aria-label="Navegação da Casa Paroquial">
+        <div class="container">
+            <a class="navbar-brand" href="casaparoquial.html">
+                <span class="navbar-brand__mark" aria-hidden="true">✝</span>
+                Casa Paroquial
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#cpMenu" aria-controls="cpMenu" aria-expanded="false" aria-label="Abrir navegação">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="cpMenu">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="#apresentacao">Apresentação</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#memoria">Memória</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#acolhimento">Acolhimento</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#galeria">Galeria</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#preservacao">Preservação</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#agradecimento">Agradecimento</a></li>
+                </ul>
+                <div class="d-flex align-items-center ms-auto">
+                    <a href="casaparoquial.html" class="btn btn-sm btn-outline-light me-1 active" data-lang-target="casaparoquial.html" aria-label="Versão em português">PT</a>
+                    <a href="casaparoquial_en.html" class="btn btn-sm btn-outline-light" data-lang-target="casaparoquial_en.html" aria-label="Versão em inglês">EN</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Novo efeito 7 — navegação lateral de capítulos -->
+    <nav class="cp-chapters" aria-label="Capítulos da Casa Paroquial">
+        <a href="#apresentacao" data-chapter-link><span class="cp-chapters__label">Apresentação</span><span class="cp-chapters__dot" aria-hidden="true"></span></a>
+        <a href="#memoria" data-chapter-link><span class="cp-chapters__label">Memória</span><span class="cp-chapters__dot" aria-hidden="true"></span></a>
+        <a href="#acolhimento" data-chapter-link><span class="cp-chapters__label">Acolhimento</span><span class="cp-chapters__dot" aria-hidden="true"></span></a>
+        <a href="#galeria" data-chapter-link><span class="cp-chapters__label">Galeria</span><span class="cp-chapters__dot" aria-hidden="true"></span></a>
+        <a href="#preservacao" data-chapter-link><span class="cp-chapters__label">Preservação</span><span class="cp-chapters__dot" aria-hidden="true"></span></a>
+        <a href="#agradecimento" data-chapter-link><span class="cp-chapters__label">Agradecimento</span><span class="cp-chapters__dot" aria-hidden="true"></span></a>
+    </nav>
+
+    <!-- HERO — fotografia real da fachada, sem o ciclista -->
+    <header class="cp-hero">
+        <!-- Efeito 1 — zoom cinematográfico da capa -->
+        <div class="cp-hero__zoom" aria-hidden="true"><div class="cp-hero__bg"></div></div>
+        <!-- Novo efeito 1 — luz arquitetônica -->
+        <div class="cp-hero__light" aria-hidden="true"></div>
+        <div class="cp-hero__veil" aria-hidden="true"></div>
+        <div class="cp-wrap">
+            <div class="cp-hero__inner">
+                <p class="cp-eyebrow">Conceição do Araguaia — Pará</p>
+                <!-- Efeito 2 — título com palavras em sequência -->
+                <h1 class="cp-hero__title">Casa Paroquial de Conceição do Araguaia</h1>
+                <p class="cp-hero__sub">Um espaço ligado à vida paroquial e à memória comunitária de Conceição do Araguaia.</p>
+                <div class="cp-hero__actions">
+                    <a href="#memoria" class="btn cp-btn cp-btn--gold">Conheça a história</a>
+                    <a href="#galeria" class="btn cp-btn cp-btn--outline">Ver galeria</a>
+                </div>
+            </div>
+        </div>
+        <p class="cp-hero__note">Fachada da Casa Paroquial.</p>
     </header>
 
-    <main class="container my-5">
+    <main>
 
-        <section class="row align-items-center mb-5">
-
-            <div class="col-md-6">
-                <img src="img/casa.jpg"
-                     class="img-fluid rounded"
-                     alt="Casa Paroquial">
-            </div>
-
-            <div class="col-md-6">
-                <h2 class="text-primary mb-4">A História da Casa Paroquial</h2>
-
-                <p class="fs-5">
-                    A Casa Paroquial de Conceição do Araguaia, no Pará,
-                    é um espaço de grande importância para a comunidade
-                    católica. Além de apoiar o trabalho dos padres,
-                    o local contribui para a realização de atividades
-                    religiosas, reuniões e ações pastorais.
-                </p>
-            </div>
-
-        </section>
-
-        <section class="bg-light p-4 rounded mb-5">
-            <h2 class="text-center text-primary mb-4">
-                Um Lugar de Fé e União
-            </h2>
-
-            <p class="fs-5 text-center">
-                A Casa Paroquial representa um ambiente de acolhimento,
-                fé e união, fortalecendo os laços entre a Igreja e a
-                comunidade. Sua presença contribui para a valorização
-                dos princípios cristãos, como o respeito, a solidariedade
-                e o amor ao próximo.
-            </p>
-        </section>
-
-        <section class="mb-5">
-            <h2 class="text-center mb-4">Galeria de Imagens</h2>
-
-            <div class="row g-3">
-
-                <div class="col-md-4">
-                    <img src="img/foto1.jpg"
-                         class="img-fluid rounded"
-                         alt="Foto 1">
+        <!-- 01 — APRESENTAÇÃO -->
+        <section class="cp-section cp-section--white" data-chapter="01" id="apresentacao" aria-labelledby="titulo-apresentacao">
+            <div class="container">
+                <div>
+                    <div class="cp-reveal">
+                        <p class="cp-eyebrow">01 — Apresentação</p>
+                        <h2 class="cp-title" id="titulo-apresentacao">Casa Paroquial de Conceição do Araguaia</h2>
+                        <p class="cp-text">Um espaço ligado à vida paroquial e à memória comunitária de Conceição do Araguaia, cuja trajetória também aparece registrada em pesquisas sobre a história social da região.</p>
+                    </div>
                 </div>
-
-                <div class="col-md-4">
-                    <img src="img/foto2.jpg"
-                         class="img-fluid rounded"
-                         alt="Foto 2">
-                </div>
-
-                <div class="col-md-4">
-                    <img src="img/foto3.jpg"
-                         class="img-fluid rounded"
-                         alt="Foto 3">
-                </div>
-
             </div>
         </section>
 
-        <div class="text-center">
-            <a href="index.html" class="btn btn-primary">
-                Voltar para Home
-            </a>
-
-            <a href="casaparoquial_en.html" class="btn btn-success">
-                English
-            </a>
+        <!-- Novo efeito 4 — faixa editorial em movimento -->
+        <div class="cp-marquee" aria-label="Frase institucional">
+            <div class="cp-marquee__track">
+                <span>Um espaço ligado à vida paroquial e à memória comunitária de Conceição do Araguaia.</span>
+                <span aria-hidden="true">Um espaço ligado à vida paroquial e à memória comunitária de Conceição do Araguaia.</span>
+            </div>
         </div>
+
+        <!-- 02 — MEMÓRIA HISTÓRICA -->
+        <section class="cp-section cp-section--paper" data-chapter="02" id="memoria" aria-labelledby="titulo-memoria">
+            <div class="container">
+                <p class="cp-eyebrow cp-reveal">02 — Memória histórica</p>
+                <h2 class="cp-title cp-reveal" id="titulo-memoria">A Casa Paroquial na história da comunidade</h2>
+
+                <div class="cp-history">
+                    <div class="cp-reveal">
+                        <p class="cp-text cp-lede">A tese de doutorado de Terezinha Cavalcante Feitosa, defendida em 2011 na Universidade Federal Rural do Rio de Janeiro, registra que <span class="cp-key">João Canuto de Oliveira e Expedito Ribeiro costumavam se hospedar na Casa Paroquial de Conceição do Araguaia</span>.</p>
+                        <p class="cp-text">A informação aparece na página 128 do trabalho “Questão agrária, violência e poder público na Amazônia brasileira: o assassinato do líder sindical João Canuto de Oliveira”. Na pesquisa, esse registro está inserido no contexto da mobilização dos trabalhadores rurais e da organização sindical na região.</p>
+                        <p class="cp-text cp-pullquote">O dado documenta a hospedagem de duas pessoas ligadas a esse movimento. A apresentação não afirma que os demais acontecimentos descritos na tese tenham ocorrido no imóvel.</p>
+                    </div>
+
+                    <!-- Efeito 4 — ficha documental -->
+                    <aside class="cp-source cp-reveal cp-frame" style="--cp-delay: 120ms;" aria-label="Identificação da fonte histórica">
+                        <div class="cp-source__head">
+                            <strong>Registro acadêmico</strong>
+                            <span class="cp-badge">Fonte documental</span>
+                        </div>
+                        <p>Referência identificada na tese de doutorado de Terezinha Cavalcante Feitosa, página 128.</p>
+                        <div class="cp-source__fields">
+                            <div class="cp-source__field"><span>Autora</span><span>Terezinha Cavalcante Feitosa</span></div>
+                            <div class="cp-source__field"><span>Universidade</span><span>UFRRJ</span></div>
+                            <div class="cp-source__field"><span>Ano</span><span>2011</span></div>
+                            <div class="cp-source__field"><span>Página</span><span>128</span></div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- 03 — ESPAÇO DE ACOLHIMENTO -->
+        <section class="cp-section cp-section--white" data-chapter="03" id="acolhimento" aria-labelledby="titulo-acolhimento">
+            <div class="container">
+                <div class="cp-split">
+                    <div class="cp-reveal">
+                        <p class="cp-eyebrow">03 — Espaço de acolhimento</p>
+                        <h2 class="cp-title" id="titulo-acolhimento">Um espaço de acolhimento</h2>
+                        <p class="cp-text">A pesquisa acadêmica documenta que a Casa Paroquial foi utilizada como espaço de hospedagem de pessoas ligadas à mobilização dos trabalhadores rurais da região.</p>
+                        <p class="cp-text">Esse é o uso registrado na fonte consultada. Não há, nesta apresentação, afirmação sobre outras funções ou serviços do imóvel.</p>
+                    </div>
+                    <article class="cp-card cp-reveal" style="--cp-delay: 120ms;">
+                        <span class="cp-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 21V9l8-6 8 6v12"/><path d="M9 21v-6h6v6"/></svg></span>
+                        <h3>Hospedagem</h3>
+                        <p>Uso documentado pela pesquisa: acolhimento, por meio de hospedagem, de pessoas envolvidas na mobilização comunitária da região.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 04 — GALERIA -->
+        <section class="cp-section cp-section--paper" data-chapter="04" id="galeria" aria-labelledby="titulo-galeria">
+            <div class="container">
+                <p class="cp-eyebrow cp-reveal">04 — Galeria</p>
+                <h2 class="cp-title cp-reveal" id="titulo-galeria">Fotografias da Casa Paroquial</h2>
+                <p class="cp-subtitle cp-reveal">Imagens reais do imóvel e de seu entorno.</p>
+
+                <!-- Efeito 5 — revelação das fotografias -->
+                <div class="cp-gallery">
+                    <!-- Novo efeito 3 — máscara dupla na primeira fotografia -->
+                    <div class="cp-gallery-item cp-gallery-item--second cp-gallery-item--portrait cp-reveal" data-caption="Área abrigada da casa.">
+                        <button type="button" class="cp-gallery-trigger" aria-label="Ampliar fotografia da área abrigada">
+                            <img src="img/WhatsApp%20Image%202026-11-26%20at%2009.15.55.jpeg" alt="Área abrigada da Casa Paroquial, com porta e parede" loading="lazy" width="900" height="1600">
+                            <span class="cp-gallery-item__mask2" aria-hidden="true"></span>
+                            <span class="cp-gallery-item__zoom" aria-hidden="true">+</span>
+                            <span class="cp-gallery-item__cap">Área abrigada da casa.</span>
+                        </button>
+                        <!-- Novo efeito 5 — ponto informativo sobre detalhe visível -->
+                        <button type="button" class="cp-pin cp-pin--a" aria-expanded="false" aria-label="Detalhe visível: porta de madeira"><span class="cp-pin__dot" aria-hidden="true">+</span><span class="cp-pin__info">Porta de madeira</span></button>
+                    </div>
+                    <div class="cp-gallery-item cp-gallery-item--lead cp-reveal" data-caption="Fachada lateral.">
+                        <button type="button" class="cp-gallery-trigger" aria-label="Ampliar fotografia da fachada lateral">
+                            <img src="img/foto3.jpg" alt="Fachada lateral da Casa Paroquial" loading="lazy" width="1280" height="720">
+                            <span class="cp-gallery-item__zoom" aria-hidden="true">+</span>
+                            <span class="cp-gallery-item__cap">Fachada lateral.</span>
+                        </button>
+                        <button type="button" class="cp-pin cp-pin--b" aria-expanded="false" aria-label="Detalhe visível: muro claro e telhado de cerâmica"><span class="cp-pin__dot" aria-hidden="true">+</span><span class="cp-pin__info">Muro claro e telhado de cerâmica</span></button>
+                    </div>
+                    <div class="cp-gallery-item cp-gallery-item--third cp-reveal" data-caption="Praça e entorno da casa.">
+                        <button type="button" class="cp-gallery-trigger" aria-label="Ampliar fotografia da praça e do entorno">
+                            <img src="img/foto2.jpg" alt="Praça arborizada no entorno da Casa Paroquial" loading="lazy" width="1280" height="720">
+                            <span class="cp-gallery-item__zoom" aria-hidden="true">+</span>
+                            <span class="cp-gallery-item__cap">Praça e entorno da casa.</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 05 — PRESERVAÇÃO DA MEMÓRIA -->
+        <section class="cp-section cp-section--white" data-chapter="05" id="preservacao" aria-labelledby="titulo-preservacao">
+            <div class="container">
+                <p class="cp-eyebrow cp-reveal">05 — Preservação da memória</p>
+                <h2 class="cp-title cp-reveal" id="titulo-preservacao">Preservar a memória</h2>
+                <div class="cp-quote cp-reveal cp-frame">
+                    <span class="cp-quote__mark" aria-hidden="true">“</span>
+                    <p>Conhecer a história da Casa Paroquial é valorizar os registros e as experiências que fazem parte de sua trajetória. Preservar essa memória é uma forma de reconhecer a importância do espaço na história comunitária de Conceição do Araguaia.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 06 — AGRADECIMENTO -->
+        <section class="cp-section cp-closing" id="agradecimento" aria-labelledby="titulo-agradecimento">
+            <div class="cp-closing__bg" aria-hidden="true"></div>
+            <div class="cp-closing__veil" aria-hidden="true"></div>
+            <div class="cp-wrap">
+                <p class="cp-eyebrow cp-reveal">06 — Agradecimento</p>
+                <h2 class="cp-title cp-reveal" id="titulo-agradecimento">Agradecimento</h2>
+                <p class="cp-reveal">Agradecemos a todas as pessoas que valorizam e preservam a memória da Casa Paroquial de Conceição do Araguaia. Este espaço é dedicado ao registro responsável de sua trajetória e ao cuidado com a história comunitária de Conceição do Araguaia.</p>
+                <div class="cp-rule cp-rule--center cp-reveal"></div>
+                <div class="cp-closing__actions cp-reveal">
+                    <a href="#topo" class="btn cp-btn cp-btn--light">Voltar ao início</a>
+                    <a href="index.html" class="btn cp-btn cp-btn--outline">Página inicial</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- REFERÊNCIAS -->
+        <aside class="cp-refs" aria-labelledby="titulo-refs">
+            <div class="container">
+                <h2 id="titulo-refs">Referências</h2>
+                <p>FEITOSA, Terezinha Cavalcante. Questão agrária, violência e poder público na Amazônia brasileira: o assassinato do líder sindical João Canuto de Oliveira. 2011. Tese (Doutorado) — Universidade Federal Rural do Rio de Janeiro. p. 128.</p>
+            </div>
+        </aside>
 
     </main>
 
-    <footer class="bg-dark text-white text-center p-4">
-        <p>Casa Paroquial de Conceição do Araguaia - Pará</p>
-        <p>Um patrimônio de fé, história e união.</p>
-        <p class="mb-0">© 2026 - Todos os direitos reservados.</p>
+    <!-- RODAPÉ — padrão escuro já adotado no site -->
+    <footer class="cp-footer">
+        <div class="container">
+            <div class="cp-footer__grid">
+                <div>
+                    <span class="cp-footer__brand">Casa Paroquial</span>
+                    <p>Conceição do Araguaia — Pará</p>
+                    <p>Memória e história comunitária.</p>
+                </div>
+                <div class="cp-footer__col">
+                    <h4>Navegação</h4>
+                    <ul>
+                        <li><a href="#apresentacao">Apresentação</a></li>
+                        <li><a href="#memoria">Memória</a></li>
+                        <li><a href="#acolhimento">Acolhimento</a></li>
+                        <li><a href="#galeria">Galeria</a></li>
+                        <li><a href="#preservacao">Preservação</a></li>
+                    </ul>
+                </div>
+                <div class="cp-footer__col">
+                    <h4>Idioma</h4>
+                    <ul>
+                        <li><a href="casaparoquial.html">Português</a></li>
+                        <li><a href="casaparoquial_en.html">English</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="cp-footer__bottom">
+                <span>© 2026 — Casa Paroquial de Conceição do Araguaia. Todos os direitos reservados.</span>
+                <span>Projeto Interdisciplinar do Ensino Médio — Desenvolvimento Web e Língua Inglesa</span>
+            </div>
+        </div>
     </footer>
 
+    <button type="button" class="cp-to-top" aria-label="Voltar ao topo">↑</button>
+
+    <!-- VISUALIZADOR DE FOTOGRAFIAS -->
+    <div class="cp-lightbox" id="cpLightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Visualizador de fotografias">
+        <div class="cp-lightbox__inner">
+            <button type="button" class="cp-lightbox__close" aria-label="Fechar visualizador">×</button>
+            <button type="button" class="cp-lightbox__prev" aria-label="Fotografia anterior">‹</button>
+            <figure class="m-0">
+                <img id="cpLightboxImg" src="" alt="">
+                <figcaption id="cpLightboxCaption"></figcaption>
+                <div class="cp-lightbox__count" id="cpLightboxCount" aria-hidden="true"></div>
+            </figure>
+            <button type="button" class="cp-lightbox__next" aria-label="Próxima fotografia">›</button>
+        </div>
+    </div>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/casaparoquial.js" defer></script>
 
 </body>
 </html>
